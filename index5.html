@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photo Scrapbook - Cute Collage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #FDEFF6; /* pale pink */
+      --bg2: #F3F8FF; /* pale blue */
+      --accent: #FF8DAA;
+      --paper: #FFFDF6;
+      --shadow: rgba(20,20,40,0.12);
+      --sticker-shadow: rgba(20,20,40,0.2);
+      --radius: 14px;
+      --gap: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(circle at 10% 10%, var(--bg1), transparent 20%),
+                  radial-gradient(circle at 90% 90%, var(--bg2), transparent 25%),
+                  linear-gradient(180deg, #fff 0%, #fffaf7 100%);
+      -webkit-font-smoothing:antialiased;
+      color:#222;
+      padding:40px;
+    }
+
+    /* Container */
+    .scrapbook-wrap{
+      max-width:1100px;
+      margin:0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.98));
+      border-radius:20px;
+      padding:28px;
+      box-shadow: 0 10px 30px var(--shadow);
+      border: 1px solid rgba(200,200,210,0.25);
+    }
+
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{
+      width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffd1d9);
+      display:flex;align-items:center;justify-content:center;color:white;font-family:Pacifico;font-size:20px;box-shadow:0 6px 18px var(--sticker-shadow);
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:#555;font-size:14px}
+
+    /* Grid of scrapbook cards */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+      gap:var(--gap);
+    }
+
+    .card{
+      background:var(--paper);
+      border-radius:12px;
+      padding:14px;
+      position:relative;
+      box-shadow: 0 8px 20px var(--shadow);
+      overflow:visible;
+      transform-origin:center;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{transform:translateY(-6px) rotate(-1deg); box-shadow:0 18px 40px rgba(10,10,30,0.12)}
+
+    /* Polaroid style image */
+    .polaroid{
+      background:#fff;border-radius:10px;padding:10px;padding-bottom:18px;display:block;text-align:center;border:1px solid rgba(0,0,0,0.03);
+    }
+    .polaroid img{width:100%;height:200px;object-fit:cover;border-radius:8px;display:block;box-shadow:0 6px 18px rgba(10,10,30,0.06)}
+    .caption{
+      font-size:13px;margin-top:10px;color:#4b4b4b;font-weight:600;letter-spacing:0.2px
+    }
+    .subcaption{font-size:12px;color:#7d7d7d;margin-top:6px}
+
+    /* Stickers & doodles */
+    .sticker{
+      position:absolute;transform:rotate(-12deg);right:10px;top:-10px;width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 8px 18px var(--sticker-shadow);
+      background:linear-gradient(135deg,#fff7fb,#fff0f4);
+      border:1px solid rgba(0,0,0,0.03);
+      z-index: 5;
+    }
+
+    .sticker.heart{left:-10px;top:-12px;background:linear-gradient(135deg,#fff8f9,#ffeef3)}
+    .sticker.star{right:-12px;bottom:-12px;top:auto;transform:rotate(6deg)}
+
+    /* Polaroid tilt variants */
+    .tilt-1{transform:rotate(-5deg)}
+    .tilt-2{transform:rotate(6deg)}
+    .tilt-3{transform:rotate(-2deg)}
+
+    /* Photo overlay on hover */
+    .polaroid .zoom{position:absolute;inset:0;border-radius:8px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .18s ease;background:linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.12))}
+    .card:hover .zoom{opacity:1}
+
+    /* Tiny handwritten note */
+    .note{
+      font-family: 'Pacifico', cursive;font-size:14px;color:#b0446b;margin-top:10px;
+    }
+    .polaroid {
+  position: relative;
+}
+
+.polaroid .zoom {
+  position:absolute;
+  inset:0;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:opacity .18s ease;
+  background:linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.12));
+  z-index:10;   /* 👈 sticker ke upar */
+}
+
+.card:hover .zoom {
+  opacity:1;
+}
+
+
+    /* Footer actions */
+    .actions{display:flex;gap:10px;margin-top:12px}
+    .btn{padding:8px 12px;border-radius:10px;background:linear-gradient(180deg,#fff,#ffeef4);border:1px solid rgba(0,0,0,0.04);font-weight:600;cursor:pointer}
+
+    /* Responsive tweak */
+    @media (max-width:520px){
+      .polaroid img{height:160px}
+      body{padding:18px}
+    }
+
+    /* small helper for draggable feel */
+    .pin{position:absolute;left:50%;transform:translateX(-50%);top:-18px;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#fff,#f8e8f0);box-shadow:0 6px 14px rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="scrapbook-wrap">
+    <header>
+      <div class="logo">♥</div>
+      <div>
+        <h1> Little Scrapbook</h1>
+        <!-- <p class="lead">paste your photos below. hover to see a little zoom — replace images in <code>images/</code>.</p> -->
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Card 1 -->
+      <article class="card tilt-1">
+        <div class="sticker heart">💖</div>
+        <div class="polaroid" style="position:relative;">
+          <!-- replace src with your photo path -->
+          <img src="img2.jpeg" alt="photo-1">
+          <!-- <div class="zoom"></div> -->
+          <div class="caption">First Meeting</div>
+          <div class="subcaption">June 10 — Cafe by the lake</div>
+        </div>
+        <div class="note">Tumhare bina ajeeb sa.</div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card tilt-2">
+        <div class="sticker" style="right:10px;top:-8px">🎀</div>
+        <div class="polaroid" style="position:relative;">
+          <img src="photo1.jpeg" alt="photo-2">
+          <!-- <div class="zoom"></div>  -->
+          <div class="caption">Roadtrip</div>
+          <div class="subcaption">Our little adventure</div>
+        </div>
+        <div class="note">Memories + laughter</div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card tilt-3">
+        <div class="sticker" style="right:10px;top:-8px">⭐</div>
+        <div class="polaroid" style="position:relative;">
+          <img src="img3.jpeg" alt="photo-3">
+          <!-- <div class="zoom"></div>  -->
+          <div class="caption">Birthday Surprise</div>
+          <div class="subcaption">Cake + candles</div>
+        </div>
+        <div class="note">Best day ever 🎂</div>
+      </article>
+
+      <!-- Card 4 (map / ticket stub style) -->
+      <article class="card">
+        <div class="sticker" style="right:10px;top:-8px">🌷</div>
+        <div class="polaroid" style="position:relative;">
+          <img src="photo3.jpeg" alt="photo-4">
+          <!-- <div class="zoom"></div>  -->
+          <div class="caption">Movie Night</div>
+          <div class="subcaption">Ticket: 12/Dec</div>
+        </div>
+        <div class="note">Popcorn & cuddles</div>
+      </article>
+
+      <article class="card">
+        <div class="sticker" style="right:10px;top:-8px">✌️</div>
+        <div class="polaroid" style="position:relative;">
+          <img src="photo2.jpeg" alt="photo-4">
+          <div class="caption">coffe date</div>
+          <!-- <div class="zoom"></div>  -->
+          <div class="subcaption">aash hai ek</div>
+        </div>
+        <div class="note">coffe & kissies</div>
+      </article>
+
+      <article class="card">
+        <div class="sticker" style="right:10px;top:-8px">🌸</div>
+        <div class="polaroid" style="position:relative;">
+          <img src="img4.jpeg" alt="photo-4">
+          <!-- <div class="zoom"></div>  -->
+          <div class="caption">Adventure</div>
+          <div class="subcaption">kabhi hua nahi</div>
+        </div>
+        <div class="note">----</div>
+      </article>
+
+      <!-- Add more cards by copying an <article class="card"> block -->
+
+    </main>
+
+    <!-- Lightbox popup -->
+<div id="lightbox" style="display:none; position:fixed; inset:0; 
+background:rgba(0,0,0,0.8); justify-content:center; align-items:center; 
+z-index:9999;">
+  <img id="lightbox-img" src="" alt="popup" 
+       style="max-width:90%; max-height:90%; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.5)">
+</div>
+
+
+    <footer style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#fff,#fff8f2);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px var(--shadow);">📌</div>
+<div style="font-size:13px;color:#666">
+  <button class="cakeCermoney" onclick="startCakeCermoney()">please click me</button>
+</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="addCard">+ Add Card</button>
+        <button class="btn" id="download">Download as PNG</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const cakeCermoney = document.querySelectorAll(".cakeCermoney")
+    document.addEventListener("DOMContentLoaded", ()=>{
+
+// Image click -> open popup (delegation)
+document.addEventListener('click', (e)=>{
+  if(e.target.matches('.polaroid img')){
+    document.getElementById('lightbox-img').src = e.target.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  }
+});
+
+// Close popup on click anywhere
+document.getElementById('lightbox').addEventListener('click', ()=>{
+  document.getElementById('lightbox').style.display = 'none';
+});
+
+
+});
+
+    // Small helper: Add a new blank card
+    document.getElementById('addCard').addEventListener('click', ()=>{
+      const grid = document.querySelector('.grid');
+      const node = document.createElement('article');
+      node.className = 'card';
+      node.innerHTML = `\n        <div class="polaroid" style="position:relative;">\n          <img src="images/placeholder.jpg" alt="new-photo">\n          <div class="caption">New Memory</div>\n          <div class="subcaption">Add date & note</div>\n        </div>\n        <div class="note">Write something sweet...</div>`;
+      grid.appendChild(node);
+      node.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    // Download simple: convert scrapbook-wrap to image using html2canvas if available
+    document.getElementById('download').addEventListener('click', ()=>{
+      // If html2canvas not included, show guidance
+      if(typeof html2canvas === 'undefined'){
+        alert('To enable download: include html2canvas or use your browser\'s screenshot. Example: add <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js">');
+        return;
+      }
+      const el = document.querySelector('.scrapbook-wrap');
+      html2canvas(el, {useCORS:true, scale:2}).then(canvas=>{
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'scrapbook.png';
+        a.click();
+      });
+    });
+
+    // Optional: simple random tilt for playfulness
+    document.querySelectorAll('.card').forEach((c,i)=>{
+      const r = (Math.random()-0.5)*6;
+      c.style.transform = `rotate(${r}deg)`;
+    });
+   function startCakeCermoney() {
+    window.location.href = "index4.html";
+  }
+    
+  </script>
+</body>
+</html>

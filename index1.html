@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <link href="index.css" rel="stylesheet">
+  <style>
+    /* Background & container */
+    #bg {
+      height: 100vh;
+      width: 100vw;
+      background: linear-gradient(to top, pink, white);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    /* Stars */
+    .whitestar, .yellostar, .bluestar, .pinkstar {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      position: absolute;
+      animation: twinkle 2s infinite;
+    }
+
+    .whitestar { background: white; }
+    .yellostar { background: yellow; }
+    .bluestar  { background: lightblue; }
+    .pinkstar  { background: hotpink; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* GIF box */
+    #showingLove {
+      height: 150px;
+      width: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #showingLove img {
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    /* Birthday message box */
+    .choco-box {
+      background-color: chocolate;
+      color: white;
+      width: 250px;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0px 8px 15px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .choco-box h2 { margin: 0; font-size: 1.4rem; }
+    .choco-box p { margin-top: 1rem; font-size: 1rem; line-height: 1.5; }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .buttons button {
+      cursor: pointer;
+      padding: 0.8rem 2rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 182, 193, 0.6);
+      transition: all 0.3s ease-in-out;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .buttons button:hover {
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 105, 180, 0.7);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="bg">
+    <!-- GIF -->
+    <div id="showingLove">
+      <img id="gifImage" src="circle.gif" alt="my gif" />
+    </div>
+
+    <!-- Birthday message -->
+    <div class="choco-box">
+      <h2>Hey Girl 💖</h2>
+      <p>This is your Happy Birthday 🎂✨<br>Wishing you lots of love & joy 🌸</p>
+    </div>
+
+    <div class="buttons">
+      <button onclick="moveahead()"><span>Move Ahead</span> 🎂🎉</button>
+      <button><span>Give Up</span></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function moveahead(){
+        window.location.href = "index5.html";
+    }
+    // Stars generation
+    function placeStars(className, count) {
+      const bg = document.getElementById("bg");
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        star.classList.add(className);
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.left = Math.random() * 100 + "vw";
+        // random twinkle duration
+        star.style.animationDuration = (1 + Math.random() * 2) + "s";
+        bg.appendChild(star);
+      }
+    }
+
+    placeStars("whitestar", 6);
+    placeStars("yellostar", 7);
+    placeStars("bluestar", 9);
+    placeStars("pinkstar", 12);
+
+    // GIF changer
+    const gifs = ["circle.gif", "kiss.gif", "love.gif", "hug.gif", "pempering.gif"];
+    let index = 0;
+
+    function changeGif() {
+      index = (index + 1) % gifs.length;
+      document.getElementById("gifImage").src = gifs[index];
+    }
+
+    setInterval(changeGif, 3000);
+  </script>
+</body>
+
+</html>

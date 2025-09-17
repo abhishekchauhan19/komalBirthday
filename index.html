@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Stars</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    #birthday {
+      width: 250px;
+      height: 250px;
+      border-radius: 20px;
+      background: linear-gradient(to bottom, pink, orange);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    #birthday:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    #birthday img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+    }
+
+    #birthday p {
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div id="bg">
+    <div id="birthday" onclick="openSurprise()">
+      <img src="birthday.jpg" alt="birthday">
+      <p>Click on the box for your surprise 🎉</p>
+    </div>
+  </div>
+
+  <script>
+    function openSurprise() {
+      window.location.href = "index1.html"; 
+    }
+  </script>
+</body>
+</html>

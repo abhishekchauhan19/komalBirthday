@@ -1,0 +1,292 @@
+  #bg {
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(to top, pink, white);
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    display: flex;  
+    flex-direction: column;
+  }
+
+  .whitestar, .yellostar, .bluestar, .pinkstar {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    position: absolute;
+    animation: twinkle 2s infinite; 
+  }
+
+  .whitestar { background: white; }
+  .yellostar { background: yellow; }
+  .bluestar  { background: lightblue; }
+  .pinkstar  { background: hotpink; }
+
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+      #data{
+          display: flex;
+          align-items: center;
+          flex-direction: column;
+          padding: 5rem;
+      }
+
+      #showingLove {
+      height: 100px;
+      width: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 1rem;
+      }
+
+      #showingLove img {
+      max-width: 100%;
+      max-height: 100%;
+      }
+      .choco-box {
+          background-color: chocolate;
+          color: white;
+          width: 250px;
+          padding: 2rem;
+          border-radius: 20px;
+          box-shadow: 0px 8px 15px rgba(0,0,0,0.3);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          }
+
+          .choco-box h2 {
+          margin: 0;
+          font-size: 1.4rem;
+          }
+
+          .choco-box p {
+          margin-top: 1rem;
+          font-size: 1rem;
+          line-height: 1.5;
+          }
+
+  .buttons {
+    display: flex;
+    gap: 5rem;
+    padding: 1rem;
+    justify-content: center;
+  }
+
+  .buttons button {
+    cursor: pointer;
+    padding: 0.8rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.6);
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; 
+  }
+
+  .buttons button:hover {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.7);
+  }
+  .parent-circle {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #ffe6e6; /* light pink background */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.small-heart {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%; /* circle shape */
+  background: #ff4d4d; /* reddish color */
+  position: absolute;
+  animation: floatHeart 5s infinite;
+}
+
+@keyframes floatHeart {
+  0% { transform: translate(0,0) scale(1); opacity:1; }
+  50% { transform: translate(0,-50px) scale(1.2); opacity:0.7; }
+  100% { transform: translate(0,0) scale(1); opacity:1; }
+}
+/* Full page background GIF */
+#fallingbg {
+  height: 100vh;
+  width: 100vw;
+  background-image: url('falling bg.gif'); /* GIF as background */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Parent circle (for hearts) */
+.parent-circle {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255, 230, 230, 0.5); /* semi-transparent to see GIF behind */
+  position: relative;
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: black; /* Theme */
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+#fallingbg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.balloon {
+  position: absolute;
+  width: 70px; /* Balloon size */
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Pop animation */
+.pop {
+  transform: scale(1.5);
+  opacity: 0;
+}
+
+#birthdayMessage {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #fff;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 24px;
+  display: none; /* Start hidden */
+  color: #ffb6c1;
+}
+
+#birthdayMessage button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  background: hotpink;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Small heart/circle inside parent */
+.small-heart {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%; 
+  background: #ff4d4d;
+  position: absolute;
+  animation: floatHeart 5s infinite;
+}
+
+@keyframes floatHeart {
+  0% { transform: translate(0,0) scale(1); opacity:1; }
+  50% { transform: translate(0,-50px) scale(1.2); opacity:0.7; }
+  100% { transform: translate(0,0) scale(1); opacity:1; }
+}
+
+/* Balloon / circle div */
+.balloon {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #ff4d4d; /* reddish balloon */
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Pop/fade animation */
+.balloon.pop {
+  transform: scale(2) rotate(20deg);
+  opacity: 0;
+}
+
+.parent-circle {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: chocolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.parent-circle.pop {
+  transform: scale(1.5);
+  opacity: 0;
+}
+
+/* Small hearts inside */
+.small-heart {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  position: absolute;
+  transition: all 1s ease;
+}
+#birthdayMessage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: hotpink;
+  text-align: center;
+  animation: popMessage 1s ease forwards;
+}
+
+@keyframes popMessage {
+  0% { 
+    transform: translate(-50%, -60%) scale(0.5); 
+    opacity: 0; 
+  }
+  100% { 
+    transform: translate(-50%, -50%) scale(1); 
+    opacity: 1; 
+  }
+}

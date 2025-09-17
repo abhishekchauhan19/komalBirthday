@@ -1,0 +1,161 @@
+@use "sass:math";
+
+body {
+  font-family: system-ui;
+  margin: 0;
+  min-block-size: 100vh;
+  display: grid;
+  place-content: center;
+  background-color: hsl(261, 67%, 8%);
+  overflow: hidden;
+  perspective: 1000px;
+  --preloadDuration: 0s;
+
+  animation: preloadAnimation 1ms 10s forwards;
+}
+
+@keyframes preloadAnimation {
+  to {
+    --preloadDuration: unset;
+  }
+}
+
+.party {
+  position: relative;
+  font-size: 2rem;
+  color: hsl(261, 0%, 100%);
+  background-color: hsl(257, 93%, 58%);
+  background-image: radial-gradient(hsl(263, 87%, 66%), transparent 75%);
+  background-repeat: no-repeat;
+  background-position: 0 100px;
+  padding: 1rem 2rem;
+  border: 0;
+  border-radius: 100vw;
+  cursor: pointer;
+  transition: background-position 200ms;
+
+  // transform: rotateY(70deg);
+
+  transform-style: preserve-3d;
+
+  &:hover,
+  &:focus {
+    background-position: 0 35px;
+  }
+}
+
+@function halfNegative($value) {
+  @return ($value / 2) - math.random($value);
+}
+
+.confetti {
+  position: absolute;
+  inset: 50%;
+  transform-style: preserve-3d;
+  opacity: 0;
+}
+
+.confetti > span {
+  $max-width: 20px;
+  $min-width: 5px;
+  $shape: 0.5; // 0 == circles; .5 == mix; 1 == squares
+  $horizontal-max: 80vw;
+  $vertical-max: 35vh;
+  $depth-max: 500px;
+  $base-hue: 1; // 1 -> 360
+  $hue-variation: 360; // 1 == no variation; 360 == max variation
+  $max-spin: 10;
+
+  position: absolute;
+  width: 25px;
+  aspect-ratio: 1;
+  background-color: hsl(var(--hue) 100% 50%);
+  border-radius: var(--shape);
+  width: max(#{$min-width}, var(--confetti-size));
+
+  @for $i from 1 through 50 {
+    &:nth-child(#{$i}) {
+      --shape: #{(math.random() - $shape) * 100vw};
+      --confetti-size: #{math.random($max-width)}px;
+      --hue: #{$base-hue + halfNegative($hue-variation)};
+      --offsetY: #{halfNegative($vertical-max)};
+      --offsetX: #{halfNegative($horizontal-max)};
+      --offsetZ: #{halfNegative(($depth-max))};
+      --spin: #{math.random($max-spin)}turn;
+    }
+  }
+}
+
+.confetti {
+  animation: confettiSettle var(--preloadDuration, 10s);
+}
+
+.confetti > span {
+  animation: confettiSpread var(--preloadDuration, 10s)
+    cubic-bezier(0, 0.85, 1, 1);
+}
+
+.party {
+  animation: preventAnimationTrigger 10s;
+}
+
+.party:active,
+.party:active span {
+  animation: none;
+}
+
+@keyframes confettiSpread {
+  25% {
+    translate: 0 -45vh;
+  }
+  100% {
+    translate: 0 -45vh;
+    transform: translateY(var(--offsetY)) translateX(var(--offsetX))
+      translateZ(var(--offsetZ)) rotateX(var(--spin));
+  }
+}
+
+@keyframes confettiSettle {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(75vh);
+  }
+}
+
+@keyframes preventAnimationTrigger {
+  0%,
+  100% {
+    pointer-events: none;
+  }
+}
+
+.yt {
+  --shadow-color: 282deg 10% 10%;
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 100;
+  text-decoration: none;
+  color: hsl(282 80% 20%);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.75em 1.25em;
+  background-image: linear-gradient(to right, red, purple, blue 50%, white 50%);
+  background-size: 200% 100%;
+  background-position: right;
+  transition: background-position 350ms;
+  box-shadow: 0.3px 0.5px 0.8px hsl(var(--shadow-color) / 0.05),
+    -1.5px 2.2px 3.8px -0.1px hsl(var(--shadow-color) / 0.19),
+    -3.1px 4.5px 7.9px -0.3px hsl(var(--shadow-color) / 0.33),
+    -6.4px 9.5px 16.5px -0.4px hsl(var(--shadow-color) / 0.47);
+}
+
+.yt:hover,
+.yt:focus {
+  color: white;
+  background-position: left;
+}
